@@ -1,5 +1,5 @@
 /* El Juego Macabro · funciona sin internet y se actualiza solo: primero la red, si no hay, lo guardado */
-const C='macabro-4.3';
+const C='macabro-4.4';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('macabro-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
